@@ -1,13 +1,12 @@
-/* --- Backdrop & panel ---------------------------------------------------- */
+/* --- Backdrop, header & panel ---------------------------------------------------- */
 .modal-backdrop {
     display: none;
-
     position: fixed;
     inset: 0;
     z-index: 10;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.4);
 
     &.active {
         display: flex;
@@ -16,8 +15,7 @@
 
 .modal-panel {
     display: none;
-
-    background: rgba(24, 26, 27, 0.85);
+    background: rgba(20, 20, 20, 0.4);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 12px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -27,7 +25,6 @@
     }
 }
 
-/* --- Header & close button ----------------------------------------------- */
 .modal-header {
     display: flex;
     align-items: center;
@@ -36,43 +33,12 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     font-size: 16px;
     font-weight: 600;
-    color: #e8e8e8;
+    background-color: rgba(40, 40, 50, 0.1);
 
     & label {
         font-size: 20px;
         font-weight: 600;
         color: #e8e8e8;
-    }
-}
-
-#connect-device-modal {
-    width: min(500px, 90vw);
-}
-
-#settings-modal {
-    flex-direction: column;
-    width: min(1000px, 90vw);  
-    height: min(500px, 85vh);  
-
-    &.active {
-        display: flex;
-    }
-}
-
-#close-connect-device-modal,
-#close-settings-modal {
-    box-sizing: content-box;
-    width: 26px;
-    height: 26px;
-    padding: 6px;
-    border-radius: 6px;
-    cursor: pointer;
-    opacity: 0.7;
-    transition: background-color 0.15s ease, opacity 0.15s ease;
-
-    &:hover {
-        background-color: rgba(255, 255, 255, 0.08);
-        opacity: 1;
     }
 }
 
@@ -123,9 +89,6 @@
     gap: 12px;
 }
 
-.field-ip   { flex: 2; }
-.field-port { flex: 1; }
-
 /* --- Toggle (shared by Connect and Settings) ----------------------------- */
 .connection-type-toggle,
 .settings-submenu-toggle {
@@ -163,7 +126,9 @@
     font-weight: 500;
     color: rgba(255, 255, 255, 0.5);
     cursor: pointer;
-    transition: color 0.2s ease;
+    transition: 
+        color 0.2s ease,
+        transform 0.2s ease;
 
     &:hover:not(:disabled) {
         color: rgba(255, 255, 255, 0.8);
@@ -185,12 +150,33 @@
 }
 
 /* --- Action buttons (Cancel + Connect) ----------------------------------- */
-.modal-actions {
+.modal-actions,
+#settings-modal-action {
     display: flex;
-    margin-top: 4px;
-    gap: 12px; 
-    padding-top: 15px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+    margin-top: auto;
+    gap: 12px;
+    overflow: hidden;
+
+    max-height: 100px;
+    opacity: 1;
+
+    transition:
+        max-height 0.3s ease,
+        opacity 0.2s ease,
+        padding 0.3s ease,
+        margin 0.3s ease,
+        border-color 0.3s ease;
+
+    &.hide {
+        max-height: 0;
+        opacity: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-top: 0;
+        border-color: transparent;
+        pointer-events: none;
+    }
 
     & .submit-modal,
     & .cancel-modal {
@@ -232,20 +218,46 @@
     }
 }
 
-/* --- Connect modal ----------------------------------- */
-#connect-type {
-    width: calc(50% - 7px);
 
-    .connection-type-toggle[data-active="ssh"] & {
-        transform: translateX(calc(100% + 6px));
+
+
+
+
+
+
+/* --- Settings modal ----------------------------------- */
+#settings-modal {
+    flex-direction: column;
+    width: min(1200px, 90vw);  
+    height: min(600px, 85vh);  
+
+    &.active {
+        display: flex;
     }
 }
 
-/* --- Settings modal ----------------------------------- */
+#close-connect-device-modal,
+#close-settings-modal {
+    box-sizing: content-box;
+    width: 26px;
+    height: 26px;
+    padding: 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+        opacity: 1;
+    }
+}
+
 #settings-modal-action {
     margin-top: auto;
     justify-content: flex-end;
     padding: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .settings-submenu-toggle {
@@ -255,29 +267,25 @@
 }
 
 #settings-type {
-    width: calc(16.666% - 6.33px);
+    width: calc(20% - 4px);
     /* 6 buttons: (100% - 8px padding - 6px * 5 gaps) / 6 */
     
-    /* Each step = indicator width + 6px gap.
-       "general" is position 0, so it needs no rule */
+    /* Each step = indicator width + 6px gap. */
+    /* general is position 0, so it needs no rule  */
     .settings-submenu-toggle[data-active="connection"] & {
-        transform: translateX(calc(100% + 6px));
+        transform: translateX(calc(100% + 3px));
     }
 
     .settings-submenu-toggle[data-active="graphics"] & {
-        transform: translateX(calc((100% + 6px) * 2));
+        transform: translateX(calc((100% + 3px) * 2));
     }
 
     .settings-submenu-toggle[data-active="behavior"] & {
-        transform: translateX(calc((100% + 6px) * 3));
-    }
-
-    .settings-submenu-toggle[data-active="account"] & {
-        transform: translateX(calc((100% + 6px) * 4));
+        transform: translateX(calc((100% + 3px) * 3));
     }
 
     .settings-submenu-toggle[data-active="about"] & {
-        transform: translateX(calc((100% + 6px) * 5));
+        transform: translateX(calc((100% + 3px) * 4));
     }
 }
 
@@ -304,7 +312,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 0 0 16px 20px;
-    /* background-color: rgba(50, 50, 50, 0.4); */
+    /* background-color: rgba(50, 50, 50, 0.2); */
     border-radius: 8px;
 
     & label {
@@ -474,13 +482,12 @@
 .settings-list {
     flex: 1;
     overflow-y: auto;
-    padding: 10px 10px 20px 20px;
+    padding: 10px 4px 20px 20px;
 
-    /* --- Standard Firefox --- */
+    scrollbar-gutter: stable;
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.15) rgba(0, 0, 0, 0.2);
 
-    /* --- WebKit (Chrome, Edge, Safari) --- */
     &::-webkit-scrollbar {
         width: 6px;
     }
@@ -502,13 +509,45 @@
 }
 
 .settings-info {
-    width: 300px;
-    flex-shrink: 0;
+    flex: 0 0 300px;
+    box-sizing: border-box;
     background: rgba(0, 0, 0, 0.2);
     border-left: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 20px;
     margin-left: -20px;
-    overflow-y: auto;
+
+    overflow: hidden;
+    opacity: 1;
+    transform: translateX(0);
+
+    transition:
+        flex-basis 0.4s ease,
+        opacity 0.3s ease,
+        transform 0.4s ease,
+        border-color 0.4s ease;
+
+    h3 {
+        font-size: 24px;
+        padding: 20px 20px 8px 20px;
+    }
+
+    p {
+        padding: 0 20px 0 20px;
+    }
+
+    h3,
+    p {
+        margin: 0;
+        width: 260px;
+        flex-shrink: 0;
+    }
+
+    &.hide {
+        flex-basis: 0;
+        opacity: 0;
+        transform: translateX(12px);
+        border-left-color: transparent;
+        pointer-events: none;
+    }
 }
 
 @media (max-width: 768px) {
@@ -516,3 +555,9 @@
         display: none;
     }
 }
+
+
+
+
+
+

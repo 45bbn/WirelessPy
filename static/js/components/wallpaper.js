@@ -6,13 +6,6 @@ const ctx = canvas.getContext("2d", { alpha: true });
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-let mode = "full";
-try {
-    mode = localStorage.getItem("wp-fx") || (reduceMotion ? "off" : "full");
-} catch (_) {
-    mode = reduceMotion ? "off" : "full";
-}
-
 // ---------- Palette ----------
 const THEME_COLORS = ["--accent-1", "--accent-2", "--accent-3", "--accent-4"];
 let palette = [];
@@ -27,19 +20,27 @@ function readPalette() {
 // ---------- Canvas ----------
 let W = 0, H = 0, DPR = 1;
 
+let mode = "saver";
 let quality = 1.0;
 let maxGeometry = 20;
 let spotlightEnabled = true;
+let targetFPS = 24;
+let savedTheme = "blue";
 
 registerSettingsHandler((settings) => {
+    mode = settings.wallpaper_mode ?? "saver";
     quality = settings.render_quality ?? 1.0;
     maxGeometry = settings.max_geometry ?? 20;
     spotlightEnabled = settings.cursor_spotlight ?? true;
+    targetFPS = settings.wallpaper_fps ?? 24;
+    savedTheme = settings.theme ?? "blue"
 
-    spotlight?.classList.toggle("hidden", !settings.cursor_spotlight);
+    spotlight?.classList.toggle("hidden", !spotlightEnabled);
 
     resize();
     makeShapes();
+    applyMode(mode);
+    applyTheme(savedTheme);
 
     if (mode === "off") draw();
 });
@@ -237,18 +238,13 @@ function draw() {
     ctx.globalAlpha = 1;
 }
 
-const FPS = {
-    full: 0,
-    saver: 24
-};
-
 let raf = 0;
 let last = 0;
 
 function tick(now) {
     raf = requestAnimationFrame(tick);
 
-    const fps = FPS[mode];
+    const fps = mode === "full" ? 0 : targetFPS;
     const interval = fps ? 1000 / fps : 0;
     const elapsed = now - last;
 
@@ -338,10 +334,6 @@ function applyTheme(name) {
 
     root.dataset.theme = name;
 
-    try {
-        localStorage.setItem("wp-theme", name);
-    } catch (_) { }
-
     readPalette();
 
     for (const s of shapes) {
@@ -357,12 +349,6 @@ makeShapes();
 
 tx = mx = W * 0.5;
 ty = my = H * 0.5;
-
-let savedTheme = "blue";
-
-try {
-    savedTheme = localStorage.getItem("wp-theme") || "blue";
-} catch (_) { }
 
 applyTheme(savedTheme);
 applyMode(mode);

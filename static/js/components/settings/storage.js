@@ -28,6 +28,24 @@ export function isValidSetting(item, value) {
     }
 }
 
+export function initDefault() {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    const saved = stored ? JSON.parse(stored) : {};
+
+    const settings = {};
+
+    for (const item of SETTINGS_SCHEMA) {
+        const value = saved[item.id];
+
+        settings[item.id] = isValidSetting(item, value)
+            ? value
+            : item.default;
+    }
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+    applySettings(settings);
+}
+
 export function loadSettings() {
     let saved = {};
 

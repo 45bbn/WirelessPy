@@ -159,6 +159,16 @@ input:focus-visible {
     box-shadow: 0 0 0 3px rgba(74, 140, 255, 0.3);
 }
 
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px rgba(7, 11, 26, 0.6) inset !important;
+    -webkit-text-fill-color: var(--text) !important;
+    caret-color: var(--text);
+    transition: background-color 9999s ease-in-out 0s;
+}
+
 .btn {
     display: flex;
     align-items: center;

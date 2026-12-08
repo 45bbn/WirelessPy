@@ -95,3 +95,19 @@ export async function submitConnectDevice() { // need to show error in ui
     console.log(`${ip}:${port}`);
     console.log(result)
 }
+
+export function initAbout() {
+    const info = document.querySelector(".settings-info");
+    const action = document.querySelector('#settings-modal-action')
+    const about = document.querySelector('.submenu-btn[data-type="about"]');
+    const submenuButtons = document.querySelectorAll(".submenu-btn");
+
+    if (!info || !about) return;
+
+    submenuButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            info.classList.toggle("hide", button.dataset.type === "about");
+            action.classList.toggle("hide", button.dataset.type === "about")
+        });
+    });
+}

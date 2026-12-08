@@ -11,23 +11,19 @@
     --text-muted: #8791B8;
     --glass-bg: rgba(14, 21, 48, 0.62);
     --glass-border: rgba(120, 140, 255, 0.2);
-    --blur: 14px;
+    --blur: 10px;
     --ok: #2ECC8F;
     --danger: #FF6B7A;
     --bar-h: 44px;
 
-    /* RGB channels so rgba(var(--x-rgb), 0.2) works */
     --bg-0-rgb: 7, 11, 26;
     --bg-1-rgb: 14, 21, 48;
     --accent-2-rgb: 74, 140, 255;
     --accent-3-rgb: 102, 104, 245;
     --accent-4-rgb: 138, 67, 245;
-
-    /* Text color on top of the accent gradient (the button) */
     --on-accent: #FFFFFF;
 
     --glass-bg: rgba(var(--bg-1-rgb), 0.62);
-    /* replaces the old fixed rgba */
 }
 
 /* Aurora: teal to green */

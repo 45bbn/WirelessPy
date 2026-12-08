@@ -1,4 +1,4 @@
-import {loadDevicesList} from "/static/js/api.js";
+import {loadDevicesList, renameDeviceApi, connectDeviceApi, disconnectDeviceApi, removeDeviceApi, } from "/static/js/api.js";
 
 // DEVICES MANAGEMENT
 let currentTarget = null;

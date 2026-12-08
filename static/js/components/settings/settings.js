@@ -1,5 +1,5 @@
 import { SETTINGS_SCHEMA } from "./schema.js";
-import { draft, loadSettings, saveSettings, applySettings } from "./storage.js";
+import { draft, loadSettings, saveSettings, initDefault } from "./storage.js";
 import { renderSelector } from "./renderers/selector.js";
 import { renderSlider } from "./renderers/slider.js";
 
@@ -91,6 +91,7 @@ function renderSettings() {
 
 export function initSettings() {
     loadSettings();
+    initDefault();
     renderSettings();
 
     const saveHandle = document.getElementById("save-settings");

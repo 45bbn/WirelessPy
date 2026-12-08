@@ -6,7 +6,7 @@ import {closeDeviceMenu, renderDeviceList} from "./components/utility.js"
 import {initUser, initProfileMenu, logout} from "./components/profile.js"
 import {initServerUptime, initDate, initConnectedDevices} from "./components/statusbar.js"
 import {submitConnectDevice, toggleAddDeviceModal, initConnectionType, 
-    toggleAddSettingsModal, initSettingsSubmenu
+    toggleAddSettingsModal, initSettingsSubmenu, initAbout
 } from "./components/modals.js"
 
 
@@ -46,9 +46,10 @@ window.addEventListener("DOMContentLoaded", () => {
     initConnectionType();
     renderDeviceList();
     initSettingsSubmenu();
+    initAbout();
     document.addEventListener('click', closeDeviceMenu);
 
-    dev()
+    // dev()
 });
 
 
@@ -57,23 +58,6 @@ window.addEventListener("DOMContentLoaded", () => {
 function dev() {
     toggleAddSettingsModal();
 
-    const defaultTab = document.querySelector('.submenu-btn[data-type="graphics"]');
+    const defaultTab = document.querySelector('.submenu-btn[data-type="about"]');
     if (defaultTab) defaultTab.click();
 }
-
-// window.addEventListener("wp:setting-changed", e => {
-//     const { id, value } = e.detail;
-//     console.log(id, value)
-
-//     switch (id) {
-//         case "render_quality":
-//             quality = Number(value);
-//             console.log(quality)
-//             break;
-
-//         case "max_geometry":
-//             maxGeometry = Number(value);
-//             console.log(maxGeometry)
-//             break;
-//     }
-// });

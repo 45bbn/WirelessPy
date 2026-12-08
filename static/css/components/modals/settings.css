@@ -1,0 +1,218 @@
+/* About Submenu */
+#about {
+    height: 100%;
+    overflow-y: hidden;
+    display: flex;
+    flex-direction: column;
+
+    &[hidden] {
+    display: none !important;
+    }
+}
+
+#about-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+
+    & .logo {
+        width: 52px;
+        height: auto;
+    }
+
+    & .brand-name {
+        font-size: 2rem;
+    }
+}
+
+.about-row {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: start;
+}
+
+.about-left {
+    text-align: left;
+}
+
+.about-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 100px;
+    gap: 12px;
+}
+
+.about-right {
+    text-align: right;
+}
+
+.about-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 10%;
+}
+
+#about-logo {
+    width: 100px;
+    height: 100px;
+}
+
+#about-tagline {
+    font-size: 24px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+
+.about-section {
+    position: relative;
+    border-left: 1px solid rgba(0, 255, 102, 0.8);
+    overflow: hidden;
+}
+
+.about-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at left center,
+        rgba(0, 255, 102, 0.3) 0%,
+        rgba(0, 255, 102, 0.15) 35%,
+        rgba(0, 255, 102, 0.04) 70%,
+        transparent 100%
+    );
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+.about-section > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+
+
+
+
+
+
+
+
+/* Theme-aware HUD */
+.matrix-hud-bar {
+    --hud-accent: var(--accent-2);
+    --hud-glow: color-mix(in srgb, var(--accent-2) 22%, transparent);
+
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    width: 250px;
+    max-width: 500px;
+    min-height: 48px;
+    margin-left: 10px;
+    padding: 0 18px;
+
+    background: linear-gradient(
+        110deg,
+        color-mix(in srgb, var(--accent-2) 12%, transparent),
+        var(--glass-bg) 65%
+    );
+
+    border: 1px solid var(--glass-border);
+    border-left: 2px solid var(--hud-accent);
+    border-radius: 8px;
+
+    box-shadow:
+        -3px 0 16px var(--hud-glow),
+        inset 0 0 20px color-mix(
+            in srgb,
+            var(--accent-2) 4%,
+            transparent
+        );
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Subtle technical pattern */
+.matrix-hud-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: repeating-linear-gradient(
+        135deg,
+        transparent 0px,
+        transparent 8px,
+        rgba(255, 255, 255, 0.019) 9px,
+        transparent 10px
+    );
+
+    pointer-events: none;
+}
+
+/* Content */
+.matrix-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-family: inherit;
+    letter-spacing: 0.3px;
+}
+
+/* Label */
+.matrix-label {
+    color: var(--accent-1);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+/* Value */
+.matrix-value {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+
+    text-shadow: 0 0 12px var(--hud-glow);
+}
+
+/* Decorative diagonal pattern */
+.matrix-diagonals {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 35%;
+
+    background: repeating-linear-gradient(
+        -45deg,
+        transparent 0px,
+        transparent 7px,
+        color-mix(in srgb, var(--accent-2) 9%, transparent) 8px,
+        transparent 9px
+    );
+
+    mask-image: linear-gradient(to right, transparent, black);
+    -webkit-mask-image: linear-gradient(to right, transparent, black);
+
+    pointer-events: none;
+    z-index: 1;
+}

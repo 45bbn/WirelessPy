@@ -44,7 +44,7 @@ body {
     --scrollbar-thumb-color: rgba(255, 255, 255, 0.3);
     --scrollbar-track-color: transparent;
 
-    --blur: 16px;
+    --blur: 8px;
 }
 
 body {
@@ -79,18 +79,29 @@ body {
     transition:
         opacity 1.2s cubic-bezier(0.25, 1, 0.25, 1),
         filter 0.8s ease-in-out;
-}
 
-#bg-video.active {
-    opacity: 0;
-    filter: brightness(0.9) blur(16px);
+    &.active {
+        opacity: 0;
+        filter: brightness(0.9) blur(16px);
+    }
 }
 
 .panel {
     border-radius: 12px;
     padding: 12px;
-    background: var(--color-blur-bg-surface);
-    border: var(--border-size) solid rgba(255, 255, 255, .1);
+
+    background: linear-gradient(
+        145deg,
+        rgba(25, 30, 48, 0.25),
+        rgba(13, 17, 31, 0.20)
+    );
+
+    border: 1px solid rgba(145, 165, 210, 0.18);
+
+    box-shadow:
+        inset 0 1px 0 rgba(190, 210, 255, 0.10),
+        inset 1px 0 0 rgba(160, 185, 235, 0.04),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.20);
 }
 
 .btn-style {
@@ -112,26 +123,26 @@ body {
         color .2s ease,
         transform .16s ease,
         margin-bottom .16s ease;
-}
 
-.btn-style:hover {
-    background: linear-gradient(0deg,
+    &:hover {
+        background: linear-gradient(0deg,
             rgba(255, 255, 255, .20),
             rgba(255, 255, 255, .08));
-    transform: scale(1.08);
-}
+        transform: scale(1.08);
+    }
 
-.btn-style.active {
-    text-shadow: var(--text-glow-heading);
-    background: linear-gradient(0deg,
-            rgba(255, 255, 255, .20),
-            rgba(255, 255, 255, .08));
+    &.active {
+        text-shadow: var(--text-glow-heading);
+        background: linear-gradient(0deg,
+                rgba(255, 255, 255, .20),
+                rgba(255, 255, 255, .08));
 
-    box-shadow:
-        inset 0 -2px 0 rgba(255, 255, 255, .55),
-        inset 0 1px 0 rgba(255, 255, 255, .15);
-    color: white;
-    transform: scale(1.08);
+        box-shadow:
+            inset 0 -2px 0 rgba(255, 255, 255, .55),
+            inset 0 1px 0 rgba(255, 255, 255, .15);
+        color: white;
+        transform: scale(1.08);
+    }
 }
 
 .input-style {
@@ -145,22 +156,59 @@ body {
     display: inline-block;
     width: 10px;
     height: 10px;
-}
 
-.status-dot .core,
-.status-dot .ring {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: #22c55e;
-}
+    .core, .ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: #22c55e;
+    }
 
-.status-dot .core {
-    box-shadow: 0 0 4px 1px rgba(34, 197, 94, 0.4);
-}
+    .core {
+        box-shadow: 0 0 4px 1px rgba(34, 197, 94, 0.4);
+    }
 
-.status-dot .ring {
-    animation: pulse-ring 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    .ring {
+        animation: pulse-ring 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    &[data-status="disconnected"] {
+        .core, .ring {
+            background: #ef4444;
+        }
+        .core {
+            box-shadow: 0 0 4px 1px rgba(239, 68, 68, 0.4);
+        }
+        .ring {
+            animation: none;
+            display: none;
+        }
+    }
+
+    &[data-status="pending"] {
+        .core, .ring {
+            background: #eab308;
+        }
+        .core {
+            box-shadow: 0 0 4px 1px rgba(234, 179, 8, 0.4);
+        }
+        .ring {
+            animation: pulse-ring 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    }
+
+    &[data-status="unknown"] {
+        .core, .ring {
+            background: #6b7280;
+        }
+        .core {
+            box-shadow: none;
+        }
+        .ring {
+            animation: none;
+            display: none;
+        }
+    }
 }
 
 @keyframes pulse-ring {
@@ -174,48 +222,6 @@ body {
     }
 }
 
-.status-dot[data-status="connected"] .core,
-.status-dot[data-status="connected"] .ring {
-    background: #22c55e;
-}
-.status-dot[data-status="connected"] .core {
-    box-shadow: 0 0 4px 1px rgba(34, 197, 94, 0.4);
-}
-
-.status-dot[data-status="disconnected"] .core,
-.status-dot[data-status="disconnected"] .ring {
-    background: #ef4444;
-}
-.status-dot[data-status="disconnected"] .core {
-    box-shadow: 0 0 4px 1px rgba(239, 68, 68, 0.4);
-}
-.status-dot[data-status="disconnected"] .ring {
-    animation: none;
-    display: none;
-}
-
-.status-dot[data-status="pending"] .core,
-.status-dot[data-status="pending"] .ring {
-    background: #eab308;
-}
-.status-dot[data-status="pending"] .core {
-    box-shadow: 0 0 4px 1px rgba(234, 179, 8, 0.4);
-}
-.status-dot[data-status="pending"] .ring {
-    animation: pulse-ring 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-.status-dot[data-status="unknown"] .core,
-.status-dot[data-status="unknown"] .ring {
-    background: #6b7280;
-}
-.status-dot[data-status="unknown"] .core {
-    box-shadow: none;
-}
-.status-dot[data-status="unknown"] .ring {
-    animation: none;
-    display: none;
-}
 
 
 
@@ -225,9 +231,6 @@ body {
 
 
 
-
-
-/* ---------- Layout context: the bar that contains .brand ---------- */
 .bar {
     display: flex;
     align-items: center;
@@ -243,14 +246,12 @@ body {
     border-bottom: 1px solid var(--glass-border);
 }
 
-/* ---------- The logo <svg class="logo"> ---------- */
 .logo {
     width: 34px;
-    height: auto;      /* 545×380 viewBox → ≈23.7px tall */
-    display: block;    /* kills the inline-svg baseline gap */
+    height: auto;
+    display: block;
 }
 
-/* ---------- The wrapper <div class="brand"> ---------- */
 .brand {
     display: flex;
     align-items: center;
@@ -271,6 +272,6 @@ body {
     background-clip: text;
     -webkit-text-fill-color: transparent;
     font-weight: 700;
-    display: inline-block;   /* required: background-clip needs a box */
-    margin-left: 1px;        /* hairline gap after the logo's "W" */
+    display: inline-block;
+    margin-left: 1px;
 }
