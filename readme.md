@@ -83,9 +83,11 @@ For the previous CLI implementation, see the [`main` branch](https://github.com/
 ## Screenshots
 
 <p align="center">
-  <img src="screenshot/dashboard.png" alt="WirelessPy v2 dashboard" width="100%">
-  <br>
-  <em>WirelessPy v2 dashboard: module tabs, workspace, connected devices, status bar, and real-time log panel.</em>
+      <img src="screenshot/login.png" alt="WirelessPy v2 dashboard" width="100%"><img>
+      <img src="screenshot/dashboard.png" alt="WirelessPy v2 dashboard" width="100%"><img>
+      <img src="screenshot/settings.png" alt="WirelessPy v2 dashboard" width="100%">
+      <br>
+      <em>WirelessPy v2 dashboard: module tabs, workspace, connected devices, status bar, and real-time log panel.</em>
 </p>
 
 > **Note:** The UI is under active development and may differ from the current version.
@@ -158,7 +160,7 @@ For the previous CLI implementation, see the [`main` branch](https://github.com/
 - [x] WebSocket logging
 - [x] API security improvements
 
-### Plugin-System And QoL (2.1)
+### Plugin-System, QoS, QoL (2.1)
 - [ ] Plugin system
 - [ ] Rate limiting
 - [ ] Improved responsive/mobile UI
