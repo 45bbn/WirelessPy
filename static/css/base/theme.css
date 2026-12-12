@@ -105,3 +105,27 @@
     --glass-border: rgba(200, 210, 225, 0.18);
     --on-accent: #0A0C10;
 }
+
+/* Quantum: deep space blue to neon cyan/violet */
+:root[data-theme="quantum"] {
+    --bg-0: #050814;
+    --bg-1: #0A1128;
+    --bg-0-rgb: 5, 8, 20;
+    --bg-1-rgb: 10, 17, 40;
+
+    --accent-1: #00F0FF; 
+    --accent-2: #06B6D4;
+    --accent-3: #6366F1;
+    --accent-4: #8B5CF6;
+    
+    --accent-2-rgb: 6, 182, 212;
+    --accent-3-rgb: 99, 102, 241;
+    --accent-4-rgb: 139, 92, 246;
+    
+    --text: #F8FAFC;
+    --text-dim: #CBD5E1;
+    --text-muted: #64748B;
+    
+    --glass-border: rgba(6, 182, 212, 0.25);
+    --on-accent: #FFFFFF;
+}

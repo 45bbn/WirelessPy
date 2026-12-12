@@ -21,6 +21,7 @@ function initGeneral() {
                 { value: "sunset", label: "Sunset" },
                 { value: "ember", label: "Ember" },
                 { value: "graphite", label: "Graphite" },
+                { value: "quantum", label: "Quantum" },
             ],
             default: "blue",
         },

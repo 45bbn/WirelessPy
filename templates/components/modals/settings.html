@@ -1,5 +1,5 @@
 <div class="modal-panel glass" id="settings-modal">
-    <header class="modal-header">
+    <div class="modal-header">
         <label>Settings</label>
         <div class="field-group">
             <div class="settings-submenu-toggle">
@@ -14,59 +14,165 @@
         <svg id="close-settings-modal" width="14" height="14">
             <use href="#icon-x"></use>
         </svg>
-    </header>
+    </div>
+
     <div class="modal-body settings-menu-row">
         <div class="settings-list">
             <div id="general"></div>
             <div id="connection" hidden></div>
-            <div id="graphics" hidden>
-                <div class="fx hidden">
-                    <button data-mode="full">Full</button>
-                    <button data-mode="saver">Saver</button>
-                    <button data-mode="off">Off</button>
-                    <svg class="info-icon" width="18" height="18">
-                        <use href="#icon-info"></use>
-                    </svg>
-                </div>
-            </div>
+            <div id="graphics" hidden></div>
             <div id="behavior" hidden></div>
-            <div id="account" hidden></div>
+            <div id="plugin" hidden></div>
             <div id="about" hidden>
                 <div class="about-row">
-                    <div class="about-left">
-                        <div class="matrix-hud-bar">
-                            <div class="matrix-content">
-                                <span class="matrix-label">Version:</span>
-                                <span class="matrix-value">v2.1</span>
+                    <div class="about-column">
+                        <div class="matrix-hud" id="about-header">
+
+                            <svg id="about-logo" viewBox="0 0 512 512">
+                                <use href="#logo-wirelesspy-dynamic"/>
+                            </svg>
+                            <div class="about-card">
+                                <div id="about-tagline">Connect • Control • Automate</div>
+                                <div id="about-description">
+                                    A unified platform for device control and automation.
+                                </div>
+
+                                <div class="about-tags">
+                                    <span>DEVICE MANAGEMENT</span>
+                                    <span>ADB</span>
+                                    <span>REMOTE CONTROL</span>
+                                    <span>FASTAPI</span>
+                                    <span>AUTOMATION</span>
+                                </div>
                             </div>
+
+                            <div class="bloom bloom-2" id="about-bloom-1"></div>
+                            <div class="bloom bloom-1" id="about-bloom-2"></div>
+                            <div class="bloom bloom-3" id="about-bloom-3"></div>
+                            <div class="bloom bloom-2" id="about-bloom-4"></div>
                             <div class="matrix-diagonals"></div>
                         </div>
 
-                        <div class="matrix-hud-bar">
-                            <div class="matrix-content">
-                                <span class="matrix-label">License:</span>
-                                <span class="matrix-value">Apache 2.0</span>
+                        <div class="matrix-hud" id="about-credits">
+                            <div class="credits">
+                                <div class="credits-section">
+                                    <span class="credits-label">DEVELOPMENT</span>
+
+                                    <div class="credits-primary">
+                                        <strong>Created & Developed by 45bbn</strong>
+                                        <span>Design · Architecture · Development</span>
+                                    </div>
+                                </div>
+
+                                <div class="credits-section">
+                                    <span class="credits-label">BUILT WITH</span>
+
+                                    <div class="credits-tech">
+                                        <span>Python</span>
+                                        <span>FastAPI</span>
+                                        <span>HTML</span>
+                                        <span>CSS</span>
+                                        <span>JavaScript</span>
+                                        <span>SQLite</span>
+                                        <span>ADB</span>
+                                    </div>
+                                </div>
+
+                                <div class="credits-section">
+                                    <span class="credits-label">LICENSE</span>
+
+                                    <div class="credits-primary">
+                                        <strong>Apache License 2.0</strong>
+                                        <span>Open-source software license</span>
+                                    </div>
+                                </div>
                             </div>
+
+                            <div class="links">
+                                <div class="credits-section">
+                                    <span class="credits-label">PROJECT LINKS</span>
+
+                                    <div class="credits-links">
+                                        <a href="https://github.com/45bbn/WirelessPy">GitHub Repository</a>
+                                        <a href="http://127.0.0.1:5000/docs">API Documentation</a>
+                                        <a href="https://github.com/45bbn/WirelessPy/issues/new" target="_blank">Report an Issue</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bloom bloom-2" id="about-bloom-1"></div>
+                            <div class="bloom bloom-1" id="about-bloom-2"></div>
+                            <div class="bloom bloom-3" id="about-bloom-3"></div>
+                            <div class="bloom bloom-2" id="about-bloom-4"></div>
                             <div class="matrix-diagonals"></div>
+                        </div>
+                    </div>
+                    <div class="matrix-hud" id="about-changelogs">
+
+                        <div class="changelog">
+
+                            <div class="changelog-header">
+                                <div class="row">
+                                    <span class="changelog-version">V2.0.0</span>
+                                    <span class="changelog-date">12 December 2026</span>
+                                </div>
+                                <span class="changelog-title">Core Platform Release</span>
+                                <p>
+                                    The foundation of a new WirelessPy experience.
+                                    Rebuilt around a web-based architecture with a focus
+                                    on device connectivity, modularity, and usability.
+                                </p>
+                            </div>
+
+                            <div class="changelog-section">
+                                <span class="changelog-label">ADDED</span>
+                                <ul>
+                                    <li>New FastAPI backend with REST API support and modular architecture.</li>
+                                    <li>SQLite database and dedicated service layer.</li>
+                                    <li>WebSocket-based real-time logging system.</li>
+                                    <li>Secure authentication with Argon2id password hashing.</li>
+                                    <li>SQLite-based session management with HTTPOnly cookies.</li>
+                                    <li>Protected API routes and WebSocket connections.</li>
+                                    <li>Login and logout API endpoints with session cookie management.</li>
+                                    <li>Device connection, disconnection, and reconnection.</li>
+                                    <li>Device alias management and database removal.</li>
+                                    <li>Active device selection.</li>
+                                    <li>Automatic device status updates upon page refresh.</li>
+                                    <li>Automatic device reconnection on startup.</li>
+                                    <li>New web-based dashboard with global navigation and utility sidebar.</li>
+                                    <li>Integrated device management interface.</li>
+                                    <li>Glassmorphism login page.</li>
+                                    <li>Real-time application log panel.</li>
+                                    <li>API documentation through FastAPI Swagger UI.</li>
+                                    <li>Dynamic Color Theme Engine with multiple palettes (Blue, Aurora, Sunset, Ember, Graphite, Quantum).</li>
+                                    <li>Real-time UI theme switching with SVG logo color adaptation.</li>
+                                    <li>Schema-driven Dynamic Settings Engine for flexible UI generation.</li>
+                                    <li>Interactive custom UI components (Sliders, Selectors, Toggles).</li>
+                                    <li>Real-time graphics configuration including Blur, FPS, and Geometry limits.</li>
+                                </ul>
+                            </div>
+
+                            <div class="changelog-section">
+                                <span class="changelog-label">FOUNDATION</span>
+                                <ul>
+                                    <li>Designed the modular structure to support future feature expansion.</li>
+                                    <li>Established the architectural foundation for the upcoming plugin system.</li>
+                                    <li>Modular architecture foundation with initial Android module implementation.</li>
+                                    <li>Prepared the core architecture for future CONTROL and AUTOMATE capabilities.</li>
+                                    <li>Designed to be environment-agnostic (Windows, Linux, Termux).</li>
+                                    <li>Planned architectural integration for high-performance computing (Rust) in future releases.</li>
+                                </ul>
+                            </div>
+
                         </div>
 
-                        <div class="matrix-hud-bar">
-                            <div class="matrix-content">
-                                <span class="matrix-label">Developer:</span>
-                                <span class="matrix-value">45bbn</span>
-                            </div>
-                            <div class="matrix-diagonals"></div>
-                        </div>
+                        <div class="bloom bloom-2" id="about-bloom-1"></div>
+                        <div class="bloom bloom-1" id="about-bloom-2"></div>
+                        <div class="bloom bloom-3" id="about-bloom-3"></div>
+                        <div class="bloom bloom-2" id="about-bloom-4"></div>
+                        <div class="matrix-diagonals"></div>
+
                     </div>
-                    <div class="about-center">
-                        <svg id="about-logo" viewBox="0 0 512 512">
-                            <use href="#logo-wirelesspy"/>
-                        </svg>
-                        <div id="about-tagline">Connect • Control • Automate</div>
-                    </div>
-                    <div class="about-right">RIGHT</div>
                 </div>
-                <div class="about-bottom">BOTTOM</div>
             </div>
         </div>
         <div class="settings-info">
@@ -75,7 +181,7 @@
         </div>
     </div>
     <div id="settings-modal-action">
-        <button type="button" class="submit-modal" id="save-settings">save</button>
+        <button type="button" class="submit-modal" id="save-settings">Save</button>
         <button type="button" class="cancel-modal" id="cancel-settings">Cancel</button>
     </div>
 </div>

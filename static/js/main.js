@@ -49,7 +49,7 @@ window.addEventListener("DOMContentLoaded", () => {
     initAbout();
     document.addEventListener('click', closeDeviceMenu);
 
-    // dev()
+    dev()
 });
 
 

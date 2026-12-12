@@ -1,0 +1,53 @@
+/* Reusable bloom style */
+.bloom {
+    position: absolute;
+    width: var(--bloom-size);
+    height: var(--bloom-size);
+
+    left: var(--bloom-x);
+    bottom: var(--bloom-y);
+
+    transform: translateX(-50%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--accent-1) 35%, transparent) 0%,
+        color-mix(in srgb, var(--accent-2) 28%, transparent) 25%,
+        color-mix(in srgb, var(--accent-3) 20%, transparent) 48%,
+        color-mix(in srgb, var(--accent-4) 12%, transparent) 65%,
+        transparent 75%
+    );
+
+    filter: blur(var(--bloom-blur));
+    opacity: var(--bloom-opacity);
+}
+
+/* Different animation timing */
+.bloom-1 {
+    animation: bloom-pulse 5s ease-in-out infinite alternate;
+}
+
+.bloom-2 {
+    animation: bloom-pulse 7s ease-in-out infinite alternate;
+    animation-delay: -2s;
+}
+
+.bloom-3 {
+    animation: bloom-pulse 3s ease-in-out infinite alternate;
+    animation-delay: -4s;
+}
+
+@keyframes bloom-pulse {
+    from {
+        transform: translateX(-50%) scale(0.85);
+        opacity: 0.65;
+    }
+
+    to {
+        transform: translateX(-50%) scale(1.15);
+        opacity: 0.95;
+    }
+}

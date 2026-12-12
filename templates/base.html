@@ -19,13 +19,14 @@
     <link rel="stylesheet" href="{{ url_for('static', path='css/components/modals/settings.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', path='css/components/console.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', path='css/components/wallpaper.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/components/effects.css') }}">
 </head>
 
 <body>
     {% include 'components/icons.html' %}
     {% block content %}{% endblock %}
-    <script type="module" src="{{ url_for('static', path='js/main.js') }}"></script>
     <script type="module" src="{{ url_for('static', path='js/components/wallpaper.js') }}"></script>
+    <script type="module" src="{{ url_for('static', path='js/main.js') }}"></script>
     <script type="module" src="{{ url_for('static', path='js/components/settings/settings.js') }}"></script>
 </body>
 

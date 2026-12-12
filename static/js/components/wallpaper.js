@@ -327,7 +327,7 @@ addEventListener("resize", () => {
     }, 150);
 });
 
-const THEMES = ["blue", "aurora", "sunset", "ember", "graphite"];
+const THEMES = ["blue", "aurora", "sunset", "ember", "graphite", "quantum"];
 
 function applyTheme(name) {
     if (!THEMES.includes(name)) name = "blue";
