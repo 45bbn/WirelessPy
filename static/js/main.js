@@ -48,16 +48,4 @@ window.addEventListener("DOMContentLoaded", () => {
     initSettingsSubmenu();
     initAbout();
     document.addEventListener('click', closeDeviceMenu);
-
-    dev()
 });
-
-
-
-// Temp code when development
-function dev() {
-    toggleAddSettingsModal();
-
-    const defaultTab = document.querySelector('.submenu-btn[data-type="about"]');
-    if (defaultTab) defaultTab.click();
-}
