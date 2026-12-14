@@ -97,8 +97,8 @@ For the previous CLI implementation, see the [`WirelessPy-v1` branch](https://gi
 | Version | Branch | Status |
 | :--- | :--- | :--- |
 | **v1.2** | [`WirelessPy-v1`](https://github.com/45bbn/WirelessPy/tree/WirelessPy-v1) | Feature-complete / No longer maintained |
-| **v2.0** | `main` | Released / Core |
-| **v2.1** | `dev` | 🚧 Active development |
+| **v2.0** | [`main`](https://github.com/45bbn/WirelessPy/tree/main) | Released / Core |
+| **v2.1** | [`dev`](https://github.com/45bbn/WirelessPy/tree/dev) | 🚧 Active development |
 
 > **Note:** WirelessPy v2.0 establishes the core foundation. Development continues on the `dev` branch, with v2.1 focusing on the plugin system, QoS management, and quality-of-life improvements.
 
