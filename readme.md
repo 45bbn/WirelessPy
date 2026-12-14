@@ -1,9 +1,9 @@
 # WirelessPy v2
 
 <p align="center">
-  <strong>A modular web-based device management platform built with Python.</strong>
+  <strong>A modular, web-based device management platform built with Python.</strong>
   <br>
-  Android-focused today, designed for multi-platform expansion.
+  Android-focused, designed for multi-platform expansion.
 </p>
 
 <p align="center">
@@ -12,10 +12,8 @@
   <img src="https://img.shields.io/badge/ADB-Android-green.svg" alt="ADB">
   <img src="https://img.shields.io/badge/SQLite-Database-003B57.svg" alt="SQLite">
   <img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="Apache 2.0 License">
-  <img src="https://img.shields.io/badge/Status-In%20Development-orange.svg" alt="In Development">
+  <img src="https://img.shields.io/badge/Status-Stable-brightgreen.svg" alt="Stable">
 </p>
-
----
 
 ## Table of Contents
 
@@ -68,126 +66,107 @@
 
 ## Overview
 
-**WirelessPy** is an open-source, modular device management platform that simplifies configuring, controlling, and managing devices through a web interface.
+**WirelessPy** is an open-source, modular device management platform designed to simplify device connectivity, control, and management through a unified web interface.
 
-WirelessPy v2 is being rebuilt around a **FastAPI backend**, a **vanilla JavaScript frontend**, a **SQLite database**, and a modular architecture.
+**WirelessPy v2.0.0 – Core** introduces a redesigned architecture built around a **FastAPI backend**, **vanilla JavaScript frontend**, and **SQLite database**, providing a lightweight foundation for device management and future extensibility.
 
-The current focus is **Android device management through ADB**, while the architecture is designed to make future platform modules possible.
+The core release focuses on **Android device connectivity and management through ADB**, establishing the foundation for future plugins, quality-of-service management, and automation capabilities.
 
-> **v2 is under active development. APIs, architecture, and UI may change.**
+> v2.0.0 establishes the core foundation of WirelessPy, built for CONNECT, CONTROL, and AUTOMATE.
 
-For the previous CLI implementation, see the [`main` branch](https://github.com/45bbn/WirelessPy/tree/main).
+For the previous CLI implementation, see the [`WirelessPy-v1` branch](https://github.com/45bbn/WirelessPy/tree/WirelessPy-v1).
 
 
 
 ## Screenshots
 
 <p align="center">
-      <img src="screenshot/login.png" alt="WirelessPy v2 dashboard" width="100%"><img>
-      <img src="screenshot/dashboard.png" alt="WirelessPy v2 dashboard" width="100%"><img>
-      <img src="screenshot/settings.png" alt="WirelessPy v2 dashboard" width="100%">
-      <br>
-      <em>WirelessPy v2 dashboard: module tabs, workspace, connected devices, status bar, and real-time log panel.</em>
+    <img src="screenshot/login.png" alt="WirelessPy login interface" width="100%">
+    <img src="screenshot/dashboard.png" alt="WirelessPy main dashboard" width="100%">
+    <img src="screenshot/settings.png" alt="WirelessPy settings interface" width="100%">
+    <br>
+    <em>WirelessPy v2.0.0 — Login, main dashboard, and application settings.</em>
 </p>
 
-> **Note:** The UI is under active development and may differ from the current version.
+> **Note:** Screenshots represent the UI included in the WirelessPy v2.0.0 Core release.
 
 
 
 ## Project Status
 
 | Version | Branch | Status |
-| ------- | ------ | ------ |
-| **v1** | [`main`](https://github.com/45bbn/WirelessPy/tree/main) | Feature-complete / no longer maintained |
-| **v2** | `dev` | 🚧 Active development |
+| :--- | :--- | :--- |
+| **v1.2** | [`WirelessPy-v1`](https://github.com/45bbn/WirelessPy/tree/WirelessPy-v1) | Feature-complete / No longer maintained |
+| **v2.0** | `main` | Released / Core |
+| **v2.1** | `dev` | 🚧 Active development |
+
+> **Note:** WirelessPy v2.0 establishes the core foundation. Development continues on the `dev` branch, with v2.1 focusing on the plugin system, QoS management, and quality-of-life improvements.
 
 
 
 ## Goals
 
-- **Simple**: manage devices from a browser
-- **Modular**: platform functionality is separated into modules
-- **Extensible**: new device types and tools can be added later
-- **Maintainable**: routing, business logic, database access, and system operations are separated
-- **Cross-platform**: the server should eventually work on Windows, Linux, Android/Termux, and other environments
-- **API-first**: device operations are exposed through structured APIs
-- **Configurable**: server configuration should eventually be manageable through JSON, CLI, and GUI
-
+- **Simple**: Manage connected devices through a unified web interface.
+- **Modular**: Separate platform-specific functionality into independent modules.
+- **Extensible**: Support additional device types, plugins, and tools.
+- **Maintainable**: Keep routing, business logic, database access, and system operations clearly separated.
+- **Cross-platform**: Aim to support Windows, Linux, Android/Termux, and other environments.
+- **API-first**: Expose device operations through structured and consistent APIs.
+- **Configurable**: Provide flexible server configuration through JSON, CLI, and eventually GUI.
 
 
 ## Features
 
-### Device Management
+### Backend
 
-- [x] List connected devices
-- [x] Connect to Android devices through ADB
-- [x] Disconnect devices
-- [x] Reconnect devices
-- [x] Rename device aliases
-- [x] Remove devices from the database
-- [x] Select active/target device
-- [x] Live device status updates (fetch-based)
-- [x] Automatic reconnect on startup
+- FastAPI backend
+- REST API
+- SQLite database
+- Service layer
+- Modular architecture
+- WebSocket logging
+- API security improvements
 
 ### Authentication & Security
 
-- [x] User database table
-- [x] Password hashing (Argon2id)
-- [x] Session management (SQLite + HTTPOnly cookie)
-- [x] Login API endpoint (`/api/auth/login`)
-- [x] API route protection (`get_current_user` dependency)
-- [x] Logout API endpoint & Cookie clearing
-- [x] WebSocket connection protection
-- [x] Login page UI (Glassmorphism design)
+- User database
+- Password hashing (Argon2id)
+- Session management (SQLite + HTTPOnly cookies)
+- Login API endpoint (`/api/auth/login`)
+- API route protection (`get_current_user` dependency)
+- Logout API endpoint and cookie clearing
+- WebSocket connection protection
+
+### Device Management
+
+- List connected devices
+- Connect to Android devices through ADB
+- Disconnect devices
+- Reconnect devices
+- Rename device aliases
+- Remove devices from the database
+- Select active/target device
+- Live device status updates (fetch-based)
+- Automatic reconnect on startup
 
 ### Web Interface
 
-- [x] Web dashboard
-- [x] Dynamic module loading
-- [x] Device management UI
-- [x] Global navigation
-- [x] Utility sidebar
-- [x] Real-time log panel
-- [x] Login page UI
+- Web dashboard
+- Login page
+- Dynamic module loading
+- Device management interface
+- Global navigation
+- Utility sidebar
+- Real-time log panel
+- Glassmorphism UI design
 
-### Backend
+### Customization & Settings
 
-- [x] FastAPI backend
-- [x] REST API
-- [x] SQLite database
-- [x] Service layer
-- [x] Modular architecture
-- [x] WebSocket logging
-- [x] API security improvements
-
-### Plugin-System, QoS, QoL (2.1)
-- [ ] Plugin system
-- [ ] Rate limiting
-- [ ] Improved responsive/mobile UI
-- [ ] UI customization
-- [ ] Tailscale intergration
-- [ ] User roles
-
-### Android (2.2)
-
-- [ ] Device information
-- [ ] Basic device actions
-- [ ] Display management
-- [ ] File management
-- [ ] APK management
-- [ ] Network management
-- [ ] Media controls
-- [ ] Shell interface
-- [ ] Battery information
-
-### Planned (2.x)
-
-- [ ] Basic file explorer
-- [ ] Basic SSH support
-- [ ] Automation engine
-
-
-
+- Dynamic Color Theme Engine (6 palettes: Blue, Aurora, Sunset, Ember, Graphite, Quantum)
+- Real-time theme switching + SVG logo color adaptation
+- Schema-driven Dynamic Settings Engine
+- Custom interactive UI components (Sliders, Selectors, Toggles)
+- Real-time graphics configuration (Blur, FPS, Geometry limits)
 
 ## Requirements
 
@@ -205,7 +184,7 @@ Download Android Platform Tools: <https://developer.android.com/tools/releases/p
 ### 1. Clone the repository
 
 ```bash
-git clone -b dev https://github.com/45bbn/WirelessPy.git
+git clone -b main https://github.com/45bbn/WirelessPy.git
 cd WirelessPy
 ```
 
@@ -247,35 +226,10 @@ By default, the web interface is available at:
 http://127.0.0.1:5000
 ```
 
-The server address, port, and other settings can be configured in `server_config.json`.
+The server address, port, and other settings can be configured through `server_config.json`.
 
-> **Note:** Configuration options may change while v2 is under development.
+> **Note:** Configuration options and server behavior may evolve in future releases as WirelessPy continues development.
 
-
-
-## Connecting an Android Device
-
-WirelessPy v2 uses **ADB** for Android device communication.
-
-First, make sure ADB can see your device:
-
-```bash
-adb devices
-```
-
-For wireless ADB:
-
-```bash
-adb connect <IP>:<PORT>
-```
-
-Example:
-
-```bash
-adb connect 192.168.1.50:5555
-```
-
-Once connected, the device can be managed through the WirelessPy web interface.
 
 
 
@@ -397,7 +351,10 @@ WirelessPy/
 │   │   │   ├── sidebar.css
 │   │   │   ├── topbar.css
 │   │   │   ├── wallpaper.css
-│   │   │   └── workspace.css
+│   │   │   ├── workspace.css
+│   │   │   └── modals/
+│   │   │       ├── connect.css
+│   │   │       └── settings.css
 │   │   │
 │   │   └── pages/                 # Page-specific styles
 │   │       └── login.css
@@ -456,34 +413,30 @@ WirelessPy/
 
 ## Module Architecture
 
-WirelessPy is designed around independent modules. A module can provide its own:
+WirelessPy v2.0.0 uses a modular structure to organize platform-specific functionality independently from the core application.
 
-- API routes
-- Services
-- Templates
-- JavaScript
-- CSS
-- Configuration
-- Module metadata
-
-Example layout:
+The existing Android module follows this structure:
 
 ```text
 modules/
 └── android/
-     ├── module.json
-     ├── routes.py
-     ├── api.py
-     ├── templates/
-     │   └── dashboard.html
-     ├── static/
-     │   ├── android.css
-     │   └── android.js
-     └── services/
-         └── adb.py
+    ├── module.json
+    ├── api.py
+    ├── services/
+    ├── templates/
+    └── static/
 ```
 
-This keeps platform-specific functionality isolated from the core application.
+The module structure currently supports:
+
+- API routes
+- Services
+- Templates
+- Frontend assets (JavaScript and CSS)
+
+This approach separates platform-specific functionality from shared application components.
+
+> **Note:** The module architecture may evolve as WirelessPy introduces a dedicated plugin system in v2.1.
 
 
 
@@ -505,7 +458,9 @@ Frontend → API Route → Service → Database Layer → SQLite
 
 ## Logging
 
-WirelessPy provides real-time logging over WebSockets.
+WirelessPy provides real-time logging through WebSockets, allowing users to monitor application and device operations directly from the web interface.
+
+Example log output:
 
 ```text
 [04:06:30] [ADB]    [INFO]  Found 1 connected device
@@ -513,36 +468,38 @@ WirelessPy provides real-time logging over WebSockets.
 [04:06:40] [ADB]    [INFO]  Sent keyevent 26
 ```
 
-The web interface is designed to support:
+Current capabilities:
 
-- Live logs
-- Filtering and searching
-- Log levels
-- Module filtering
-- Auto-scroll
+- Live log streaming
+- Log level indicators
+- Automatic scrolling
 - Clearing logs
-- Exporting logs
+
 
 
 
 ## API
 
-The device API is available under `/api/devices`:
+WirelessPy provides a REST API for device management. The device endpoints are available under `/api/devices`:
 
-| Method | Endpoint                  | Description         |
-| ------ | ------------------------- | ------------------- |
-| `GET`  | `/api/devices`            | List devices        |
-| `POST` | `/api/devices/connect`    | Connect to a device |
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/devices` | List devices |
+| `POST` | `/api/devices/connect` | Connect to a device |
 | `POST` | `/api/devices/disconnect` | Disconnect a device |
-| `POST` | `/api/devices/rename`     | Rename a device     |
-| `POST` | `/api/devices/remove`     | Remove a device     |
+| `POST` | `/api/devices/rename` | Rename a device |
+| `POST` | `/api/devices/remove` | Remove a device |
 
-> **Note:** The API is still under development and may change between releases.
+POST requests use JSON request bodies to provide the required parameters.
 
-During development, FastAPI provides interactive documentation at:
+> **Note:** The API may evolve in future releases as WirelessPy introduces new features and modules.
 
-- Swagger UI: <http://127.0.0.1:5000/docs>
-- ReDoc: <http://127.0.0.1:5000/redoc>
+### API Documentation
+
+FastAPI provides interactive API documentation when the server is running:
+
+- **Swagger UI:** [http://127.0.0.1:5000/docs](http://127.0.0.1:5000/docs)
+- **ReDoc:** [http://127.0.0.1:5000/redoc](http://127.0.0.1:5000/redoc)
 
 
 
@@ -564,86 +521,135 @@ Future versions may provide:
 
 ## Design Principles
 
-WirelessPy follows a separation of concerns:
+WirelessPy follows a modular architecture built around separation of concerns. The application is organized into shared core components and platform-specific modules, with each directory responsible for a distinct part of the system.
 
-| Directory    | Responsibility                                              |
-| ------------ | ----------------------------------------------------------- |
-| `core/`      | Low-level wrappers around system tools such as ADB          |
-| `services/`  | Business logic and application operations                   |
-| `routes/`    | HTTP request handling, validation, and response formatting  |
-| `modules/`   | Platform-specific functionality, developed independently    |
-| `database/`  | Persistent application state and device information         |
-| `static/`    | Frontend assets                                             |
-| `templates/` | HTML presentation                                           |
+| Directory | Responsibility |
+| --- | --- |
+| `core/` | Low-level system interfaces and command wrappers, such as ADB |
+| `database/` | SQLite database connections and CRUD operations |
+| `modules/` | Platform-specific functionality, module APIs, services, and resources |
+| `routes/` | Global HTTP endpoints, authentication, module routing, and response handling |
+| `services/` | Shared application logic, including authentication and device management |
+| `static/` | Global frontend assets, stylesheets, JavaScript, and reusable components |
+| `templates/` | Global Jinja2 templates and reusable HTML components |
+| `utils/` | Shared utilities for logging, security, sessions, server information, and validation |
+| `instance/` | Local runtime data, including the SQLite database |
+
+### Architecture Principles
+
+- **Separation of Concerns:** Each component has a clearly defined responsibility.
+- **Modularity:** Platform-specific functionality is organized independently from shared application components.
+- **Reusability:** Shared services, utilities, and frontend components can be used across the application.
+- **Maintainability:** Organized directory structures make individual components easier to understand and modify.
+- **Extensibility:** The architecture provides a foundation for introducing additional modules and future capabilities.                       
 
 
 
 ## Development Roadmap
 
-### v2 — Android Foundation
+WirelessPy follows an incremental development roadmap, expanding from its core device management foundation toward a modular platform for device control and automation.
 
-Create a stable foundation around Android device management. Planned areas:
+### v2.0 — Core Foundation - Released
 
-- Android configuration
-- Authentication
-- SQLite integration
-- File explorer
-- Basic SSH
-- Server configuration system
-- Modular architecture
-- Improved UI/UX
+Establish the foundation of WirelessPy.
 
-The long-term goal is to keep the architecture flexible enough for additional platforms.
+- FastAPI backend and REST API
+- SQLite database integration
+- Authentication and session management
+- ADB-based Android device management
+- Modular application structure
+- Web-based dashboard and settings
+- Real-time logging
 
-### v3 — Multi-Platform
+### v2.1 — Plugin System & QoS
 
-Expand WirelessPy beyond Android. Potential modules:
+Improve extensibility and application usability.
 
-- Windows
-- Linux
+- Plugin system and management
+- Quality of Service (QoS) management
+- API rate limiting
+- Logging filters, search, and export
+- Responsive UI improvements
+- UI customization
+- Tailscale integration
+- User roles and permissions
+- General quality-of-life improvements
+
+### v2.2 — Android Control
+
+Expand Android device management beyond basic ADB connectivity.
+
+- Device information
+- Device actions and controls
+- Display management
+- File management
+- APK management
+- Network management
+- Media management
+- Shell access
+- Battery management
+
+### v2.3–v2.5 — Automation Foundation
+
+Introduce the foundation for workflow automation.
+
+- Automation engine
+- Trigger and action system
+- Conditional logic and flow control
+- Reusable automation components
+- API and external tool integration
+- Visual workflow editor
+
+### Future Development — v3.x
+
+Potential long-term directions include:
+
+- Additional platform modules (Windows and Linux)
 - Router management
 - Advanced file management
 - Cross-device automation
-- Android sensor information
-- Computer vision tools
+- Computer vision
 - AI-assisted command dispatching
+- Smart-home integration
+- Advanced sensor and device capabilities
 
-### v4 — Advanced Device Platform
-
-Long-term ideas:
-
-- Stronger compatibility
-- AI assistant
-- Vision module
-- Smart-home functionality
-- Sensor-based video stabilization
-- Additional automation features
-
-> **Note:** These future plans are experimental and may change significantly.
-
-
+> **Note:** Roadmap items are planned features and are not currently available in the released version. Features and release targets may change during development.
 
 ## Development
 
-WirelessPy v2 is currently a **solo project under active development**.
+WirelessPy is developed as a solo project and follows an ongoing development cycle.
+
+The `main` branch contains stable releases, while the `dev` branch is used for ongoing development and upcoming features.
 
 The `dev` branch may contain:
 
 - Experimental features
 - Breaking API changes
-- Incomplete modules
+- Incomplete modules and functionality
 - Temporary UI components
 - Architectural changes
+- Unfinished implementations
 
-If you want to experiment with WirelessPy v2, use the `dev` branch.
+If you want to experiment with upcoming WirelessPy features, use the `dev` branch.
 
+For a more stable experience, use the latest release from `main`.
 
 
 ## Contributing
 
-Feedback, ideas, bug reports, and suggestions are welcome. Because v2 is still under active development, major architectural changes may occur before the first stable release.
+Feedback, ideas, bug reports, and feature suggestions are always welcome.
 
-For bugs or feature requests, please open a GitHub Issue.
+WirelessPy is an evolving project, and contributions can help improve its functionality, performance, and overall user experience.
+
+Before contributing, keep in mind:
+
+- The `main` branch contains stable releases.
+- The `dev` branch contains ongoing development and upcoming features.
+- Breaking changes and architectural updates may occur during development.
+
+For bug reports, feature requests, or general suggestions, please open an issue on GitHub.
+
+Contributions, discussions, and constructive feedback are appreciated.
 
 
 
@@ -653,6 +659,12 @@ WirelessPy is licensed under the **Apache License 2.0**. See [`LICENSE`](LICENSE
 
 ---
 
+
+
 <p align="center">
-  <strong>WirelessPy v2</strong><br>
+  <strong>Thx for reading me :D</strong>
+  <br><br>
+  <strong>WirelessPy v2</strong>
+  <br>
+  <sub>Connect • Control • Automate</sub>
 </p>
