@@ -226,7 +226,7 @@ python app.py
 By default, the web interface is available at:
 
 ```text
-http://127.0.0.1:5000
+http://127.0.0.1:8000
 ```
 
 The server address, port, and other settings can be configured through `server_config.json`.
@@ -501,8 +501,8 @@ POST requests use JSON request bodies to provide the required parameters.
 
 FastAPI provides interactive API documentation when the server is running:
 
-- **Swagger UI:** [http://127.0.0.1:5000/docs](http://127.0.0.1:5000/docs)
-- **ReDoc:** [http://127.0.0.1:5000/redoc](http://127.0.0.1:5000/redoc)
+- **Swagger UI:** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+- **ReDoc:** [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)
 
 
 
