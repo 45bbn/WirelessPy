@@ -1,9 +1,10 @@
 {
     "config_version": 1,
     "server": {
-        "ip_mode": "auto",
+        "ip_mode": "manual",
         "manual_ip": "127.0.0.1",
-        "port": 8000
+        "port": 8000,
+        "auto_reconnect": true
     },
     "development": {
         "debug": false
