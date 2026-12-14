@@ -17,14 +17,14 @@ DEFAULT_SERVER_CONFIG = {
         "debug": False,  # True | False (keep False in production)
     },
     "security": {
-        "allow_registration": False,  # True | False
+        "allow_registration": True,  # True | False
         "session_expire_days": 7,  # Days a login session stays valid
         "max_login_attempts": 5,
         "lockout_minutes": 10,  # Lockout duration in minutes
         "cookie_secure": False,  # True only when served over HTTPS
         "cookie_samesite": "lax",  # lax | strict | none
     },
-    "ui": {"default_theme": "blue"},  # blue | aurora | sunset | ember | graphite
+    "ui": {"default_theme": "blue"},  # blue | aurora | sunset | ember | graphite | Quantum
 }
 
 server_config = copy.deepcopy(DEFAULT_SERVER_CONFIG)
