@@ -13,6 +13,9 @@
   <img src="https://img.shields.io/badge/SQLite-Database-003B57.svg" alt="SQLite">
   <img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="Apache 2.0 License">
   <img src="https://img.shields.io/badge/Status-Stable-brightgreen.svg" alt="Stable">
+  <a href="INSTALLATION.md">
+    <img src="https://img.shields.io/badge/Installation-Guide-orange.svg" alt="Installation Guide">
+  </a>
 </p>
 
 ## Table of Contents
