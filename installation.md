@@ -1,6 +1,6 @@
 # WirelessPy v2 — Installation Guide
 
-This guide explains how to install, configure, and run WirelessPy v2.
+This guide explains how to install, configure, and run WirelessPy v2.1.0
 
 ## Table of Contents
 
