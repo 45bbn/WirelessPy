@@ -3,8 +3,9 @@ import json
 import os
 
 from utils.server_utils import get_local_ip
+from paths import CONFIG_PATH
 
-CONFIG_FILE = "server_config.json"
+CONFIG_FILE = str(CONFIG_PATH)
 DEFAULT_SERVER_CONFIG = {
     "config_version": 1,  # Do not edit, used for config migration
     "server": {

@@ -1,4 +1,4 @@
-.platform-header {
+.plugin-header {
     height: 42px;
     padding: 5px;
     display: flex;
@@ -7,7 +7,7 @@
     border-radius: 10px;
 }
 
-.platform {
+.plugin {
     display: flex;
     align-items: center;
     gap: 5px;
@@ -16,7 +16,7 @@
     height: 100%;
 }
 
-.module-btn {
+.plugin-btn {
     position: relative;
 
     flex: 1;
@@ -42,12 +42,12 @@
         box-shadow .2s ease;
 }
 
-.module-btn:hover:not(.active) {
+.plugin-btn:hover:not(.active) {
     background: rgba(255, 255, 255, .075);
     color: #FFFFFF;
 }
 
-.module-btn.active {
+.plugin-btn.active {
     background: linear-gradient(
         180deg,
         rgba(150, 165, 205, .22),
@@ -64,7 +64,7 @@
         inset 0 -1px 0 rgba(0, 0, 0, .2);
 }
 
-.module-btn.active::after {
+.plugin-btn.active::after {
     content: "";
 
     position: absolute;

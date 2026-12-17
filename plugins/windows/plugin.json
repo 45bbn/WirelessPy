@@ -1,0 +1,59 @@
+{
+    "manifest_version": "1.0",
+    "id": "windows",
+    "name": "windows Device Manager",
+    "version": "1.0.0",
+    "metadata": {
+        "description": "Manage windows devices through ADB, including device discovery, connection, reconnection, status monitoring, and device actions.",
+        "author": "45bbn",
+        "license": "Apache-2.0",
+        "repository": null,
+        "keywords": [
+            "windows",
+            "device-management",
+            "automation"
+        ]
+    },
+    "compatibility": {
+        "app": {
+            "min_version": "2.1.0",
+            "max_version": null
+        },
+        "plugin_api": "2.1"
+    },
+    "status": {
+        "enabled_by_default": true,
+        "experimental": true,
+        "release_channel": "dev"
+    },
+    "runtime": {
+        "type": "python",
+        "entrypoint": "api.py",
+        "router": "router"
+    },
+    "integration": {
+        "backend": {
+            "api_prefix": "/api/plugins/windows"
+        },
+        "frontend": {
+            "static_dir": "static",
+            "templates_dir": "templates"
+        }
+    },
+    "capabilities": [
+        "device.management",
+        "device.discovery",
+        "device.connection",
+        "device.reconnection",
+        "device.status"
+    ],
+    "permissions": [
+        "device.read",
+        "device.connect",
+        "device.execute"
+    ],
+    "dependencies": {
+        "plugins": [],
+        "python": []
+    }
+}

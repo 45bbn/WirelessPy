@@ -106,35 +106,3 @@ function updateVisual(row, option, value, index) {
         index
     );
 }
-
-function renderInfo(row) {
-    const info = document.querySelector(
-        ".settings-info p"
-    );
-
-    if (!info) {
-        return;
-    }
-
-    // Hover
-    let selectedRow = null;
-    const defaultInfo = "Hover over an option to see the details here.";
-    row.addEventListener("mouseenter", () => {
-        info.textContent = row.dataset.info;
-    });
-
-    row.addEventListener("click", () => {
-        selectedRow = row;
-
-        info.textContent = row.dataset.info;
-    });
-
-    row.addEventListener("mouseleave", () => {
-        if (!selectedRow) {
-            info.textContent = defaultInfo;
-            return;
-        }
-
-        info.textContent = selectedRow.dataset.info;
-    });
-}

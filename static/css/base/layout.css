@@ -76,11 +76,11 @@
 
 .protocol,
 .utility-name,
-.platform {
+.plugin {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: var(--platform-height);
+    height: var(--plugin-height);
 }
 
 
@@ -116,7 +116,7 @@
     background-color: darkmagenta;
 }
 
-.wireframe-enabled .platform {
+.wireframe-enabled .plugin {
     background-color: antiquewhite;
 }
 

@@ -1,6 +1,5 @@
-import {loadModule} from "./api.js";
 import {bind, refresh, show_wireframe} from "./core.js";
-import {initModuleTabs} from "./components/modules.js"
+import {initPluginTabs} from "./components/plugin.js"
 import {loadLog, clearlog, connectLogSocket} from "./console.js";
 import {closeDeviceMenu, renderDeviceList} from "./components/utility.js"
 import {initUser, initProfileMenu, logout} from "./components/profile.js"
@@ -9,10 +8,6 @@ import {submitConnectDevice, toggleAddDeviceModal, initConnectionType,
     toggleAddSettingsModal, initSettingsSubmenu, initAbout
 } from "./components/modals.js"
 
-
-// bind(".module-android", "click", () => loadModule("android"));
-// bind(".module-windows", "click", () => loadModule("windows"));
-
 bind("#load-logs", "click", loadLog);
 bind("#clear-logs", "click", async () => {
     await clearlog();
@@ -20,7 +15,6 @@ bind("#clear-logs", "click", async () => {
 });
 
 bind(".refresh", "click", refresh)
-bind(".module-btn", "click", initModuleTabs);
 bind("#logoutBtn", "click", logout())
 
 bind(".settings", "click", toggleAddSettingsModal);
@@ -39,8 +33,7 @@ window.addEventListener("DOMContentLoaded", () => {
     initServerUptime();
     initDate();
     initConnectedDevices();
-    initModuleTabs();
-    loadModule("android")
+    initPluginTabs();
     loadLog();
     connectLogSocket();
     initConnectionType();

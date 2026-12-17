@@ -38,3 +38,4 @@ static/assets/wallpaper/*
 !static/assets/wallpaper/.gitkeep
 notes.txt
 adb_commands.txt
+test.json

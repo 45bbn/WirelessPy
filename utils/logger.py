@@ -1,14 +1,15 @@
 from fastapi import APIRouter, WebSocket, Depends
 from datetime import datetime
 from routes.auth import get_current_user_ws
+from paths import LOGS_PATH
 
 router = APIRouter(prefix="/api", tags=["logs"])
-
 clients = set()
 
+LOGS_FILE = str(LOGS_PATH)
 
 def save_log(text: str):
-    with open("console.log", "a", encoding="utf-8") as f:
+    with open(LOGS_FILE, "a", encoding="utf-8") as f:
         f.write(text.rstrip() + "\n")
 
     return {"success": True}
@@ -16,7 +17,7 @@ def save_log(text: str):
 
 def get_log():
     try:
-        with open("console.log", "r", encoding="utf-8") as f:
+        with open(LOGS_FILE, "r", encoding="utf-8") as f:
             lines = f.readlines()
 
         return {
@@ -32,7 +33,7 @@ def get_log():
 
 
 def clear_log():
-    with open("console.log", "w", encoding="utf-8") as f:
+    with open(LOGS_FILE, "w", encoding="utf-8") as f:
         pass
 
     return {"success": True}
