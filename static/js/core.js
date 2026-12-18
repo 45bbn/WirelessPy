@@ -1,7 +1,7 @@
-export function bind(selector, event, handler) {
-    const el = document.querySelector(selector);
-    if (!el) return;
-    el.addEventListener(event, handler);
+export function bind(selector, event, handler, options = {}) {
+    document.querySelectorAll(selector).forEach(element => {
+        element.addEventListener(event, handler, options);
+    });
 }
 
 // HELPER

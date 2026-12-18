@@ -1,15 +1,14 @@
 import json
 import logging
 import importlib.util
-
 from packaging.version import Version, InvalidVersion
 from pathlib import Path
+from paths import PLUGINS_DIR
 
 # import sys
 # ROOT_DIR = Path(__file__).resolve().parent.parent
 # if str(ROOT_DIR) not in sys.path:
 #     sys.path.insert(0, str(ROOT_DIR))
-from paths import PLUGINS_DIR
 
 
 logger = logging.getLogger(__name__)
@@ -195,25 +194,13 @@ def load_plugin(plugin):
     if plugin_router is None:
         raise ImportError(f"Router '{router_name}' not found")
 
-    logger.info("Plugin router loaded: %s", plugin_id)
+    logger.info("Plugin router loaded: %s", plugin_router)
 
-    print(module)
-    print(plugin_router)
-
-    return plugin_id, plugin_router, api_prefix
-
-
-
-
-# loaded_plugins = []
-
-# for plugin in discover_plugins():
-#     try:
-#         loaded = load_plugin(plugin)
-#         loaded_plugins.append(loaded)
-#         app.include_router(plugin_router, prefix=api_prefix)
-
-#     except Exception as error:
-#         logger.error("Failed to load plugin %s: %s", plugin["id"], error)
-
-# print("loaded plugins:", loaded_plugins)
+    return {
+        "id": plugin_id,
+        "name": manifest["name"],
+        "router": plugin_router,
+        "api_prefix": api_prefix,
+        "static_path": static_path,
+        "templates_path": templates_path
+    }

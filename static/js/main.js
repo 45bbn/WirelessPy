@@ -42,3 +42,10 @@ window.addEventListener("DOMContentLoaded", () => {
     initAbout();
     document.addEventListener('click', closeDeviceMenu);
 });
+
+// function loadPlugin(pluginId) {
+//     const frame = document.getElementById("plugin-frame");
+
+//     frame.src = `/api/plugins/${pluginId}/ui`;
+//     console.log(pluginId)
+// }

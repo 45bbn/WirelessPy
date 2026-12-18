@@ -4,7 +4,7 @@ export async function changeRes() {
     const serial = document.getElementById("inputSerial").value;
     const res = document.getElementById("inputRes").value;
 
-    const response = await fetch(`/api/android/changeRes/${serial}/${res}`, {
+    const response = await fetch(`/api/plugins/android/changeRes/${serial}/${res}`, {
         method: "GET"});
 
     const data = await response.json();
@@ -19,7 +19,7 @@ export async function sendKeyevent() {
 
     if (keyevent == null || keyevent === "") throw new Error("Keyevent is required");
 
-    const response = await fetch("/api/android/keyevent", {
+    const response = await fetch("/api/plugins/android/keyevent", {
         method: "POST",
         headers: { "Content-Type": "application/json"},
         body: JSON.stringify({ip, keyevent, id}),

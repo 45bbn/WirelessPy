@@ -1,24 +1,21 @@
 import asyncio
+import logging
 from contextlib import asynccontextmanager
 
 import uvicorn
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from config import HOST, PORT, DEBUG, AUTO_RECONNECT
-from core.adb import init_adb, kill_adb
-
+from config import AUTO_RECONNECT, DEBUG, HOST, PORT
+from core.plugin import discover_plugins, load_plugin
 from database.db import init_db
-from plugins.android.api import router as android_api
-from routes.api import router as api_router, router_system, router_logs
-from routes.web import router as web_router
+from paths import BASE_DIR, PLUGINS_DIR
+from routes.api import router as api_router
+from routes.api import router_logs, router_system
 from routes.auth import router as auth_router
+from routes.web import router as web_router
 from services.device import init_devices
 from utils import logger
-from paths import BASE_DIR, PLUGINS_DIR
-from core.plugin import discover_plugins, load_plugin
-
-import logging
 
 log = logging.getLogger(__name__)
 logging.basicConfig(
@@ -28,6 +25,7 @@ logging.basicConfig(
 )
 
 AlreadyReconnect = False
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -51,6 +49,7 @@ async def lifespan(app: FastAPI):
             except asyncio.CancelledError:
                 pass
 
+
 app = FastAPI(lifespan=lifespan)
 
 # Register routers
@@ -59,20 +58,36 @@ app.include_router(web_router)
 app.include_router(api_router)
 app.include_router(router_system)
 app.include_router(router_logs)
-app.include_router(android_api)
 app.include_router(logger.router)
 
 loaded_plugins = []
 
-for plugin in discover_plugins():
-    try:
-        plugin_id, plugin_router, api_prefix = load_plugin(plugin)
-        loaded_plugins.append(plugin_id)
-        app.include_router(plugin_router, prefix=api_prefix)
 
-    except Exception as error:
-        log.error("Failed to load plugin %s: %s", plugin["id"], error)
+def load_plugins():
+    for plugin in discover_plugins():
+        try:
+            loaded = load_plugin(plugin)
 
+            app.include_router(
+                loaded["router"],
+                prefix="/api/plugins/android",
+                tags=["Android Device Manager"],
+            )
+
+            if loaded["static_path"]:
+                app.mount(
+                    f"/plugins/{loaded['id']}/static",
+                    StaticFiles(directory=loaded["static_path"]),
+                    name=f"plugin_{loaded['id']}_static"
+                )
+                
+            loaded_plugins.append(loaded["id"])
+            log.info("Registered plugin: %s", loaded["id"])
+
+        except Exception:
+            log.exception("Failed to load plugin %s", plugin["id"])
+
+load_plugins()
 # Static folder
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 app.mount("/plugins", StaticFiles(directory=PLUGINS_DIR), name="plugins")

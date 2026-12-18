@@ -1,7 +1,10 @@
+import {loadPlugin} from "/static/js/api.js"
+
 // SYSTEM
 let activePlugin = null;
 
 function setActivePlugin(plugin) {
+    loadPlugin(plugin)
     activePlugin = plugin
     console.log("Active plugin:", activePlugin)
     return activePlugin ?? null;

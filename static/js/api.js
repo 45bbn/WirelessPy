@@ -1,44 +1,110 @@
+// SYSTEM API
+
 let currentModule = null;
 let currentStyleEl = null;
+let loadController = null;
+let loadId = 0;
 
-// SYSTEM API
-export async function loadModule(module) {
+export async function loadPlugin(pluginId) {
     const workspace = document.getElementById("workspace");
+
+    if (!workspace) {
+        throw new Error("Workspace element not found");
+    }
+
+    // Validate plugin ID
+    if (!/^[a-zA-Z0-9_-]+$/.test(pluginId)) {
+        throw new Error(`Invalid plugin ID: ${pluginId}`);
+    }
+
+    const id = ++loadId;
     const cacheBust = `?v=${Date.now()}`;
+
     workspace.hidden = true;
 
-    // Destroy previous module
-    if (currentModule?.destroy) {
-        currentModule.destroy();
-    }
+    // Cancel previous loading operation
+    loadController?.abort();
+    loadController = new AbortController();
 
-    // Remove previous module CSS
-    if (currentStyleEl) {
-        currentStyleEl.remove();
+    try {
+        // Destroy previous plugin
+        if (currentModule?.destroy) {
+            await currentModule.destroy();
+        }
+
+        currentModule = null;
+
+        // Remove previous plugin CSS
+        if (currentStyleEl) {
+            currentStyleEl.remove();
+            currentStyleEl = null;
+        }
+
+        // Clear previous plugin UI
+        workspace.replaceChildren();
+
+        // HTML LOADER
+        const response = await fetch(
+            `/api/plugins/${pluginId}/ui${cacheBust}`,
+            { signal: loadController.signal }
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                `Failed to load plugin HTML: ${response.status}`
+            );
+        }
+
+        const html = await response.text();
+
+        if (id !== loadId) return;
+
+        workspace.innerHTML = html;
+
+        // CSS LOADER
+        const style = document.createElement("link");
+        style.rel = "stylesheet";
+        style.href = `/plugins/${pluginId}/static/css/${pluginId}.css${cacheBust}`;
+
+        document.head.appendChild(style);
+        currentStyleEl = style;
+
+        // JS LOADER
+        const plugin = await import(
+            `/plugins/${pluginId}/static/js/${pluginId}.js${cacheBust}`
+        );
+
+        if (id !== loadId) return;
+
+        // Initialize plugin
+        if (typeof plugin.init === "function") {
+            await plugin.init();
+        }
+
+        currentModule = plugin;
+
+        console.info(`Plugin loaded: ${pluginId}`);
+
+    } catch (error) {
+        if (error.name === "AbortError") return;
+
+        console.error(`Failed to load plugin: ${pluginId}`, error);
+
+        // Cleanup failed plugin
+        currentModule = null;
+        currentStyleEl?.remove();
         currentStyleEl = null;
+        workspace.replaceChildren();
+
+        throw error;
+
+    } finally {
+        if (id === loadId) {
+            workspace.hidden = false;
+        }
     }
-
-    // HTML LOADER
-    const response = await fetch(`/module/${module}${cacheBust}`);
-    workspace.innerHTML = await response.text();
-
-    // CSS LOADER
-    currentStyleEl = document.createElement("link");
-    currentStyleEl.rel = "stylesheet";
-    currentStyleEl.href = `/modules/${module}/static/${module}.css${cacheBust}`;
-
-    document.head.appendChild(currentStyleEl);
-
-    // JS LOADER
-    currentModule = await import(`/modules/${module}/static/${module}.js${cacheBust}`);
-
-    // Initialize new module
-    if (currentModule?.init) {
-        currentModule.init();
-    }
-
-    workspace.hidden = false; // show workspace when load done
 }
+
 
 export async function getServerUptimeApi() {
     const response = await fetch("/api/system/uptime", {
@@ -105,7 +171,7 @@ export async function disconnectDeviceApi(id, name, ip, port) {
 }
 
 export async function devices() {
-    const response = await fetch(`/api/devices`, {
+    const response = await fetch(`/api/devices/`, {
         method: "GET"
     });
 
@@ -114,7 +180,7 @@ export async function devices() {
 }
 
 export async function loadDevicesList() {
-    const response = await fetch("/api/devices");
+    const response = await fetch("/api/devices/");
     const devices = await response.json();
 
     const result = devices.map(device => {

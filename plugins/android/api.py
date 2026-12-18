@@ -1,5 +1,7 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
+from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
+from pathlib import Path
 from .services import screen, input
 
 class keyeventRequestApi(BaseModel):
@@ -7,9 +9,23 @@ class keyeventRequestApi(BaseModel):
     keyevent: str
     id: int
 
+PLUGIN_DIR = Path(__file__).resolve().parent
+templates = Jinja2Templates(
+    directory=PLUGIN_DIR / "templates"
+)
 
-router = APIRouter(prefix="/api/android")
+router = APIRouter()
 
+
+@router.get("/ui")
+async def dashboard(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="dashboard.html",
+        context={}
+    )
+
+    
 @router.get("/changeRes/{serial}/{res}")
 async def changeRes(serial, res):
     await screen.change_resolution(serial, res)
