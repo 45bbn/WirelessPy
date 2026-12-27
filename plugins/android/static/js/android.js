@@ -3,6 +3,7 @@ import { changeRes, sendKeyevent } from "./api.js";
 import { bind } from "/static/js/core.js";
 
 let controller = null;
+let testInterval = null;
 
 export function init() {
     console.trace("android.js init() executed");
@@ -11,9 +12,17 @@ export function init() {
     // Create a new lifecycle controller
     controller = new AbortController();
 
-    setupNav(controller.signal);
-    setupUtility();
+    // setupNav(controller.signal);
     setupBtn(controller.signal);
+
+    test()
+}
+
+function test() {
+    testInterval = setInterval(() => {
+        // const me = document.getElementById("changeRes")
+        console.log("me")
+    }, 1000);
 }
 
 function setupBtn(signal) {
@@ -48,16 +57,16 @@ function setupNav(signal) {
     });
 }
 
-function setupUtility() {
-    const Input = document.getElementById("utility-data");
-    const Output = document.getElementById("utility-selector");
+// function setupUtility() {
+//     const Input = document.getElementById("utility-data");
+//     const Output = document.getElementById("utility-selector");
 
-    if (!Input || !Output) return;
+//     if (!Input || !Output) return;
 
-    while (Input.firstChild) {
-        Output.appendChild(Input.firstChild);
-    }
-}
+//     while (Input.firstChild) {
+//         Output.appendChild(Input.firstChild);
+//     }
+// }
 
 export function destroy() {
     console.log("android.js destroying...");
@@ -65,6 +74,9 @@ export function destroy() {
     // Remove all registered event listeners
     controller?.abort();
     controller = null;
+
+    clearInterval(testInterval);
+    testInterval = null;
 
     console.log("android.js destroyed");
 }

@@ -1,5 +1,4 @@
 import socket
-import subprocess
 import time
 
 SERVER_START_TIME = time.time()

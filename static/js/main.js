@@ -1,5 +1,5 @@
-import {bind, refresh, show_wireframe} from "./core.js";
-import {initPluginTabs} from "./components/plugin.js"
+import {bind, refresh} from "./core.js";
+import {initPlugin} from "./components/plugin/loader.js"
 import {loadLog, clearlog, connectLogSocket} from "./console.js";
 import {closeDeviceMenu, renderDeviceList} from "./components/utility.js"
 import {initUser, initProfileMenu, logout} from "./components/profile.js"
@@ -33,7 +33,7 @@ window.addEventListener("DOMContentLoaded", () => {
     initServerUptime();
     initDate();
     initConnectedDevices();
-    initPluginTabs();
+    initPlugin();
     loadLog();
     connectLogSocket();
     initConnectionType();

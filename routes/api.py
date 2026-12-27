@@ -1,12 +1,14 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel
 
-import services.device as device
+from services.device import connect, disconnect, remove, rename, get_db_devices
 from routes.auth import get_current_user
 from utils import logger
 from utils.server_utils import get_server_uptime
+from core.plugin import get_plugin_list, get_plugin_manifest
 
-router = APIRouter(prefix="/api/devices", tags=["devices"])
+router_plugins = APIRouter(prefix="/api/plugins", tags=["plugins"])
+router_devices = APIRouter(prefix="/api/devices", tags=["devices"])
 router_system = APIRouter(prefix="/api/system", tags=["system"])
 router_logs = APIRouter(prefix="/api/logs", tags=["logs"])
 
@@ -36,34 +38,59 @@ class consoleRequest(BaseModel):
     text: str
 
 
+@router_plugins.get("/")
+async def plugin_list():
+    loaded_plugins = get_plugin_list()
 
-@router.post("/connect")
+    if not loaded_plugins:
+        raise HTTPException(
+            status_code=404, 
+            detail="No loaded plugin"
+            )
+
+    return loaded_plugins
+
+
+@router_plugins.get("/{plugin_id}/manifest")
+async def get_plugin_ui_config(plugin_id: str):
+    ui = get_plugin_manifest(plugin_id)
+
+    if ui is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Plugin UI configuration not found"
+            )
+
+    return ui
+
+
+@router_devices.post("/connect")
 async def connect_device(data: ConnectRequest, current_user = Depends(get_current_user)):
-    result = await device.connect(data.name, data.ip, data.port, data.is_reconnect, data.device_id)
+    result = await connect(data.name, data.ip, data.port, data.is_reconnect, data.device_id)
     return {"message": result}
 
 
-@router.post("/disconnect")
+@router_devices.post("/disconnect")
 async def disconnect_device(data: DeviceActionRequest, current_user = Depends(get_current_user)):
-    result = await device.disconnect(data.id, data.name, data.ip, data.port)
+    result = await disconnect(data.id, data.name, data.ip, data.port)
     return {"message": result}
 
 
-@router.post("/remove")
+@router_devices.post("/remove")
 async def delete_device(data: DeviceActionRequest, current_user = Depends(get_current_user)):
-    result = await device.remove(data.id, data.name, data.ip, data.port)
+    result = await remove(data.id, data.name, data.ip, data.port)
     return {"message": result}
 
 
-@router.post("/rename")
+@router_devices.post("/rename")
 async def rename_device(data: RenameRequest, current_user = Depends(get_current_user)):
-    result = await device.rename(data.id, data.name)
+    result = await rename(data.id, data.name)
     return {"message": result}
 
 
-@router.get("/")
+@router_devices.get("/")
 async def list_devices(current_user = Depends(get_current_user)):
-    result = await device.get_db_devices()
+    result = await get_db_devices()
     return result
 
 

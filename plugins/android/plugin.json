@@ -1,10 +1,10 @@
 {
     "manifest_version": "1.0",
     "id": "android",
-    "name": "Android Device Manager",
+    "name": "Android",
     "version": "1.0.0",
     "metadata": {
-        "description": "Manage Android devices through ADB, including device discovery, connection, reconnection, status monitoring, and device actions.",
+        "description": "Manage Android devices through ADB.",
         "author": "45bbn",
         "license": "Apache-2.0",
         "repository": null,
@@ -38,22 +38,67 @@
         },
         "frontend": {
             "static_dir": "static",
-            "templates_dir": "templates"
+            "templates_dir": "templates",
+            "ui": {
+                "workspace": {
+                    "enabled": true,
+                    "items": [
+                        {"test": "test"},
+                        {"test": "test"}
+                    ]
+                },
+                "navigation": {
+                    "enabled": true,
+                    "items": [
+                        {
+                            "id": "overview",
+                            "label": "Overview",
+                            "container": "overview"
+                        },
+                        {
+                            "id": "apps",
+                            "label": "Apps",
+                            "container": "apps"
+                        },
+                        {
+                            "id": "files",
+                            "label": "Files",
+                            "container": "files"
+                        },
+                        {
+                            "id": "display",
+                            "label": "Display",
+                            "container": "display"
+                        },
+                        {
+                            "id": "terminal",
+                            "label": "Terminal",
+                            "container": "terminal"
+                        },
+                        {
+                            "id": "about",
+                            "label": "About",
+                            "container": "about"
+                        }
+                    ]
+                }
+            }
         }
     },
-    "capabilities": [
-        "device.management",
-        "device.discovery",
-        "device.connection",
-        "device.reconnection",
-        "device.status",
-        "adb"
-    ],
-    "permissions": [
-        "device.read",
-        "device.connect",
-        "device.execute"
-    ],
+    "permissions": {
+        "frontend": [
+            "scripts",
+            "forms"
+        ],
+        "api": [
+            "device.read",
+            "device.connect",
+            "device.disconnect",
+            "device.reconnect",
+            "device.status",
+            "adb.shell"
+        ]
+    },
     "dependencies": {
         "plugins": [],
         "python": []

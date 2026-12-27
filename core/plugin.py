@@ -5,12 +5,6 @@ from packaging.version import Version, InvalidVersion
 from pathlib import Path
 from paths import PLUGINS_DIR
 
-# import sys
-# ROOT_DIR = Path(__file__).resolve().parent.parent
-# if str(ROOT_DIR) not in sys.path:
-#     sys.path.insert(0, str(ROOT_DIR))
-
-
 logger = logging.getLogger(__name__)
 
 logging.basicConfig(
@@ -87,7 +81,6 @@ def validate_plugins(manifest):
         "status",
         "runtime",
         "integration",
-        "capabilities",
         "permissions",
         "dependencies",
     ]
@@ -98,8 +91,9 @@ def validate_plugins(manifest):
 
     validate_type(manifest, dict, "Manifest must be an object")
     validate_type(manifest["metadata"], dict, "metadata must be an object")
-    validate_type(manifest["capabilities"], list, "capabilities must be a list")
-    validate_type(manifest["permissions"], list, "permissions must be a list")
+    validate_type(manifest["permissions"], dict, "permissions must be an object")
+    validate_type(manifest["permissions"]["frontend"], list, "permissions.frontend must be a list")
+    validate_type(manifest["permissions"]["api"], list, "permissions.api must be a list")
     validate_type(manifest["compatibility"], dict, "compatibility must be an object")
     validate_type(manifest["compatibility"].get("app"), dict, "compatibility.app must be an object")
     validate_type(manifest["runtime"], dict, "runtime must be an object")
@@ -199,8 +193,77 @@ def load_plugin(plugin):
     return {
         "id": plugin_id,
         "name": manifest["name"],
+        "version": manifest["version"],
+        "description": manifest["metadata"]["description"],
+        "permissions": manifest["permissions"]["frontend"],
         "router": plugin_router,
         "api_prefix": api_prefix,
         "static_path": static_path,
         "templates_path": templates_path
     }
+
+loaded_plugins = []
+
+def load_plugins():
+    loaded_plugins.clear()
+
+    for plugin in discover_plugins():
+        try:
+            loaded = load_plugin(plugin)
+            loaded_plugins.append(loaded)
+
+            logger.info("Loaded plugin: %s", loaded["id"])
+
+        except Exception:
+            logger.exception("Failed to load plugin %s", plugin["id"])
+
+    return loaded_plugins
+
+
+def get_plugin_manifest(plugin_id):
+    if not plugin_id or not plugin_id.replace("-", "").replace("_", "").isalnum():
+        raise ValueError(f"Invalid plugin ID: {plugin_id}")
+
+    plugin_path = PLUGINS_DIR / plugin_id
+    manifest_path = plugin_path / "plugin.json"
+
+    if not manifest_path.is_file():
+        raise FileNotFoundError(f"Plugin manifest not found: {plugin_id}")
+
+    try:
+        with manifest_path.open("r", encoding="utf-8") as file:
+            manifest = json.load(file)
+
+        # Validate manifest
+        validate_plugins(manifest)
+
+        if manifest["id"] != plugin_id:
+            raise ValueError(
+                f"Plugin ID mismatch: expected {plugin_id}, "
+                f"got {manifest['id']}"
+            )
+
+        logger.info("Manifest loaded: %s", plugin_id)
+
+        return manifest
+
+    except (json.JSONDecodeError, OSError, ValueError):
+        logger.exception("Failed to read manifest for plugin: %s", plugin_id)
+        raise
+
+
+def get_plugin_list() -> list[dict]:
+    plugin_list = []
+
+    for plugin in loaded_plugins:
+        plugin_info = {
+            "id": plugin["id"],
+            "name": plugin["name"],
+            "version": plugin.get("version", "Unknown"),
+            "description": plugin.get("description", ""),
+            # "enabled": plugin.get("enabled", True)
+        }
+
+        plugin_list.append(plugin_info)
+
+    return plugin_list
