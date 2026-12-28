@@ -177,7 +177,7 @@ export function closeDeviceMenu() {
 
 export async function renderDeviceList() {
     const devices = await loadDevicesList();
-    const list = document.querySelector('.list');
+    const list = document.querySelector('.devices-list');
     list.innerHTML = '';
 
     devices.forEach(device => {

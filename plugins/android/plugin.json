@@ -52,33 +52,27 @@
                     "items": [
                         {
                             "id": "overview",
-                            "label": "Overview",
-                            "container": "overview"
+                            "label": "Overview"
                         },
                         {
                             "id": "apps",
-                            "label": "Apps",
-                            "container": "apps"
+                            "label": "Apps"
                         },
                         {
                             "id": "files",
-                            "label": "Files",
-                            "container": "files"
+                            "label": "Files"
                         },
                         {
                             "id": "display",
-                            "label": "Display",
-                            "container": "display"
+                            "label": "Display"
                         },
                         {
                             "id": "terminal",
-                            "label": "Terminal",
-                            "container": "terminal"
+                            "label": "Terminal"
                         },
                         {
                             "id": "about",
-                            "label": "About",
-                            "container": "about"
+                            "label": "About"
                         }
                     ]
                 }

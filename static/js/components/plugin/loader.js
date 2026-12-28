@@ -253,14 +253,13 @@ async function getPluginList() {
     return data;
 }
 
-async function getPluginUIConfig(pluginId) {
-    const response = await fetch(`/api/plugins/${pluginId}/ui/config`);
+async function getPluginManifest(pluginId) {
+    const response = await fetch(`/api/plugins/${pluginId}/manifest`);
 
     if (!response.ok) {
         throw new Error(`Failed to load UI config: ${response.status}`);
     }
     const data = await response.json();
-    console.log(data)
 
     return data;
 }
@@ -301,23 +300,6 @@ export function attachHandle() {
     });
 }
 
-
-function renderPluginTab(plugin, config) {
-    // console.log("Building Workspace", plugin);
-    // console.log("with config", config.items)
-
-    const container = document.querySelector(".plugin");
-    if (!container) {throw new Error("Plugin container not found")}
-
-    const pluginTab = document.createElement("button");
-
-    pluginTab.classList.add("plugin-btn");
-    pluginTab.dataset.plugin = plugin.id;
-    pluginTab.textContent = plugin.name;
-
-    container.appendChild(pluginTab);
-}
-
 export async function initPlugin() {
     try {
         const plugins = await getPluginList();
@@ -342,7 +324,8 @@ export async function initPlugin() {
 
 
 async function initPluginUI(plugin) {
-    const config = await getPluginUIConfig(plugin.id);
+    const manifest = await getPluginManifest(plugin.id);
+    const config = manifest.integration.frontend.ui
 
     for (const [component, builder] of Object.entries(pluginBuilders)) {
         if (config[component]?.enabled) {
@@ -353,11 +336,41 @@ async function initPluginUI(plugin) {
 
 
 const pluginBuilders = {
-    workspace: renderPluginTab,
+    workspace: renderWorkspace,
     navigation: renderNavigation
 };
 
 async function renderNavigation(plugin, config) {
-    console.log("Building navigation", plugin);
-    console.log("with config", config.items)
+    // console.log("Building navigation", plugin.id);
+    // console.log("with config", config.items)
+
+    const container = document.getElementById("navigation-selector")
+    if (!container) {throw new Error("navigation container not found")}
+
+    for (const item of config.items) {
+    console.log(item.id, item.label);
+    const navigation = document.createElement("button")
+
+    navigation.classList.add("nav-btn")
+    navigation.dataset.plugin = item.id
+    navigation.textContent = item.label
+
+    container.appendChild(navigation)
+    }
+}
+
+function renderWorkspace(plugin, config) {
+    // console.log("Building Workspace", plugin.id);
+    // console.log("with config", config.items)
+
+    const container = document.querySelector(".plugin");
+    if (!container) {throw new Error("Plugin container not found")}
+
+    const pluginTab = document.createElement("button");
+
+    pluginTab.classList.add("plugin-btn");
+    pluginTab.dataset.plugin = plugin.id;
+    pluginTab.textContent = plugin.name;
+
+    container.appendChild(pluginTab);
 }

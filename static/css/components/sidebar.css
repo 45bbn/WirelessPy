@@ -15,10 +15,6 @@
 #navigation-selector,
 .utility-selector {
     flex: 1;
-}
-
-#navigation-selector,
-#utility-selector {
     padding: 8px;
 }
 
@@ -30,9 +26,15 @@
     border: var(--border-size) solid rgba(255, 255, 255, .1);
 }
 
-/* --- Navigation buttons -------------------------------------------------- */
+/* --- Navigation --------------------------------------------------------- */
+#navigation-selector {
+    display: flex;
+    flex-direction: column;
+}
+
 .nav-btn {
     background: none;
+    text-align: left;
     border: none;
     color: inherit;
     font: inherit;
@@ -139,7 +141,7 @@
 }
 
 /* --- Device list --------------------------------------------------------- */
-.list {
+.devices-list {
     display: flex;
     flex-direction: column;
     overflow-y: auto;

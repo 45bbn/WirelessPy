@@ -52,16 +52,27 @@ async def plugin_list():
 
 
 @router_plugins.get("/{plugin_id}/manifest")
-async def get_plugin_ui_config(plugin_id: str):
-    ui = get_plugin_manifest(plugin_id)
+async def plugin_manifest(plugin_id: str):
+    try:
+        return get_plugin_manifest(plugin_id)
 
-    if ui is None:
+    except FileNotFoundError:
         raise HTTPException(
             status_code=404,
-            detail="Plugin UI configuration not found"
-            )
+            detail=f"Plugin not found: {plugin_id}"
+        )
 
-    return ui
+    except ValueError as e:
+        raise HTTPException(
+            status_code=400,
+            detail=str(e)
+        )
+
+    except Exception:
+        raise HTTPException(
+            status_code=500,
+            detail="Internal server error"
+        )
 
 
 @router_devices.post("/connect")
@@ -107,6 +118,7 @@ async def clear_log_route(current_user = Depends(get_current_user)):
 @router_logs.post("/console")
 async def javascript_console(data: consoleRequest, current_user = Depends(get_current_user)):
     return await logger.js_console(data.level, data.text)
+
 
 @router_system.get("/uptime")
 async def server_uptime(current_user = Depends(get_current_user)):
